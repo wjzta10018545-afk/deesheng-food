@@ -51,15 +51,52 @@ for (const url of urls) {
 for (const resource of resources) await access(localFile(resource));
 const catalogue = JSON.parse(await readFile(resolve(root, "catalog.json"), "utf8"));
 assert.deepEqual(new Set(catalogue.detailed_products.map((product) => product.url)), new Set(urls.filter((url) => new URL(url).pathname.startsWith("/product/"))));
+const sales = catalogue.contact;
+assert.equal(sales.name, "Kevin Wang");
+assert.equal(sales.whatsapp_url, "https://wa.me/8615621089573");
+assert.equal(sales.email_url, "mailto:info@deesheng.food");
+const inquiryLinks = (html, kind) => [...html.matchAll(/<a\b[^>]*>/g)]
+  .filter(([tag]) => tag.includes('class="' + kind + '"'))
+  .map(([tag]) => new URL(decode(tag.match(/href="([^"]+)"/)[1]), origin));
+function checkContact(html, id) {
+  const card = html.match(/<aside class="export-contact"[^>]*>([\s\S]*?)<\/aside>/)?.[1] || "";
+  const visible = text(card.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, ""));
+  for (const field of [sales.name, sales.whatsapp, sales.email]) assert.ok(visible.includes(field), id + ": missing " + field);
+  for (const href of [sales.email_url, sales.whatsapp_url]) assert.ok(card.includes('href="' + href + '?'), id + ": missing direct link");
+}
+for (const [path, html] of pages) {
+  if (/^\/(?:products?\/|markets\/|resources\/[^/]|halal-korean-sauce-manufacturer\/|buyer-faq\/|oem-private-label\/)/.test(path)) {
+    checkContact(html, path);
+  }
+}
+assert.ok(pages.get("/contact/").includes('id="quote-request"'));
+let packs = 0;
+for (const product of catalogue.detailed_products) {
+  const links = inquiryLinks(pages.get(new URL(product.url).pathname), "pack-quote");
+  assert.deepEqual(links.map(link => link.searchParams.get("pack")), product.packing, product.slug + ": preserve each pack");
+  for (const link of links) {
+    assert.equal(link.searchParams.get("product"), product.slug);
+    assert.equal(link.origin + link.pathname + link.hash, origin + "/contact/#quote-request");
+    packs++;
+  }
+}
 let selections = 0;
 for (const category of catalogue.categories) {
   const html = pages.get(`/products/${category.slug}/`);
   const ids = new Set();
+  const quotes = inquiryLinks(html, "variant-quote");
+  // On the page items appear by family. Check the link inside each individual card.
+  assert.equal(quotes.length, category.products.length);
+  const cards = new Map([...html.matchAll(/<article\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)]
+    .map(([, id, body]) => [id, body]));
+  for (const link of quotes) assert.equal(link.origin + link.pathname + link.hash, origin + "/contact/#quote-request");
   for (const item of category.products) {
     const citation = new URL(item.citation_url);
     const id = citation.hash.slice(1);
     assert.equal(citation.pathname, `/products/${category.slug}/`);
     assert.ok(id && !ids.has(id) && html.includes(`id="${id}"`), `${item.name}: distinct citation target`);
+    assert.ok(cards.has(id), item.name + ": catalogue card");
+    assert.deepEqual(inquiryLinks(cards.get(id), "variant-quote").map(link => link.searchParams.get("product")), [id], item.name);
     ids.add(id);
     selections += 1;
   }
@@ -67,4 +104,4 @@ for (const category of catalogue.categories) {
 for (const file of ["llms.txt", "llms-full.txt", "sitemap.xml"]) {
   assert.equal(await readFile(resolve(root, file), "utf8"), await readFile(resolve("public", file), "utf8"), `${file}: exported copy is current`);
 }
-console.log(`Canonical export verified: ${urls.length} pages, ${catalogue.detailed_products.length} detailed products, ${selections} catalogue selections, ${faqCount} matching FAQ pairs, ${resources.size} local resources and links.`);
+console.log(`Canonical export verified: ${urls.length} pages, ${catalogue.detailed_products.length} detailed products, ${selections} catalogue selections, ${packs} pack quotes, ${faqCount} matching FAQ pairs, ${resources.size} local resources and links.`);

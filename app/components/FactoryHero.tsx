@@ -3,6 +3,10 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+const sourcingBrief = encodeURIComponent(
+  "Hello Kevin, could you check a wholesale order for Deesheng Food?\nCompany:\nProduct:\nPack size:\nEstimated quantity per item:\nDestination country or port:\nSample or quotation:",
+);
+
 const factorySlides = [
   {
     src: "/media/deesheng-factory-campus.webp",
@@ -66,34 +70,38 @@ export function FactoryHero() {
       <div className="shell factory-showcase-inner">
         <div className="factory-showcase-copy reveal">
           <p className="factory-kicker">
-            <span>Export-ready food manufacturer</span>
-            <b>Qingdao · China</b>
+            <span>Qingdao · China</span>
+            <b>Wholesale &amp; private label</b>
           </p>
-          <h1>Korean food manufacturing for global buyers.</h1>
+          <h1>Korean sauce &amp; kimchi manufacturer</h1>
           <p className="factory-showcase-lede">
-            Factory-direct Korean sauces, kimchi, chili seasonings and frozen vegetables,
-            with OEM and private-label support for importers, distributors and foodservice buyers.
+            Our factory in Pingdu, Qingdao makes Korean-style sauces, kimchi, chili powder and frozen vegetables.
+            For a wholesale or OEM quote, tell us the product, pack size, quantity and destination.
           </p>
           <div className="button-row factory-actions">
-            <a
-              className="button button-primary"
-              href="https://wa.me/8615621089573?text=Hello%20Kevin%2C%20I%20am%20interested%20in%20Deesheng%20Food%20products%20and%20OEM%2Fprivate-label%20solutions."
-              target="_blank"
-              rel="noreferrer"
-            >
-              Contact our export team <span aria-hidden="true">↗</span>
-            </a>
+            <Link className="button button-primary" href="/contact/">
+              Request a factory quote <span aria-hidden="true">↗</span>
+            </Link>
             <Link className="button button-ghost" href="/products/">
-              Explore 250+ products & variants
+              Compare products &amp; packs
             </Link>
           </div>
-          <ul className="factory-trust" aria-label="Factory certifications, registrations and audits">
-            <li>HALAL</li>
-            <li>BRCGS Grade A</li>
-            <li>HACCP</li>
-            <li>OU Kosher</li>
-            <li>FDA Registered</li>
-            <li>SMETA Audited</li>
+          <ul className="factory-trust" aria-label="Other ways to contact Deesheng export sales">
+            <li>
+              <a
+                href={`https://wa.me/8615621089573?text=${sourcingBrief}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Kevin Wang · WhatsApp +86 156 2108 9573 <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:info@deesheng.food?subject=Deesheng%20Food%20B2B%20inquiry&body=${sourcingBrief}`}>
+                info@deesheng.food
+              </a>
+            </li>
+            <li><Link href="/quality-certifications/">Check documents →</Link></li>
           </ul>
         </div>
 

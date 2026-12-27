@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { allCatalogItems, catalogCategories } from "../data/catalog";
+import { allCatalogItems, catalogCategories, getCatalogItemId } from "../data/catalog";
 
 export function ProductExplorer() {
   const [query, setQuery] = useState("");
@@ -14,7 +14,7 @@ export function ProductExplorer() {
       const inCategory = category === "all" || item.categorySlug === category;
       const inSearch =
         !normalized ||
-        `${item.name} ${item.group} ${item.categoryName} ${item.packing}`
+        `${item.name} ${item.nameKo || ""} ${item.group} ${item.categoryName} ${item.packing}`
           .toLowerCase()
           .includes(normalized);
       return inCategory && inSearch;
@@ -62,7 +62,7 @@ export function ProductExplorer() {
                   <td><Link href={`/products/${item.categorySlug}/`}>{item.categoryName}</Link></td>
                   <td>{item.packing}</td>
                   <td>{item.storage}<span>{item.shelfLife}</span></td>
-                  <td>{item.detailSlug ? <Link className="row-link" href={`/product/${item.detailSlug}/`} aria-label={`View ${item.name}`}>→</Link> : <Link className="row-link" href="/contact/" aria-label={`Ask about ${item.name}`}>↗</Link>}</td>
+                  <td>{item.detailSlug ? <Link className="row-link" href={`/product/${item.detailSlug}/`} aria-label={`View ${item.name}`}>→</Link> : <Link className="row-link" href={`/contact/?product=${getCatalogItemId(item.categorySlug, item)}#quote-request`} prefetch={false} rel="nofollow" aria-label={`Ask about ${item.name}`}>↗</Link>}</td>
                 </tr>
               ))}
             </tbody>

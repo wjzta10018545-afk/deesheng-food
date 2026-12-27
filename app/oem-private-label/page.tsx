@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BuyerFaqLink } from "../components/BuyerFaqLink";
+import { ExportContact } from "../components/ExportContact";
 import { JsonLd } from "../components/JsonLd";
 
 export const metadata: Metadata = {
@@ -66,7 +67,12 @@ export default function OemPage() {
           <article><span>RESTAURANTS & FOODSERVICE</span><h3>Fried-chicken sauce range</h3><p>Shortlist sweet-spicy or soy-garlic glaze, then discuss the matching coating mix and menu application.</p><p><Link href="/resources/korean-fried-chicken-sauce-system/">Plan a fried-chicken product range</Link></p></article>
           <article><span>MARKET REQUIREMENTS</span><h3>Confirm the selected formula</h3><p>Share required certification, label language and product specifications before approving samples or artwork.</p><p><Link href="/quality-certifications/">Review certification scope</Link></p></article>
         </div>
-        <p className="category-sourcing-links"><Link href="/products/korean-sauces/">Browse wholesale Korean sauces</Link><Link href="/resources/korean-sauce-oem-guide/">Read the sauce OEM buyer guide</Link></p>
+        <nav className="category-sourcing-links" aria-label="Korean sauce sourcing and label checks">
+          <Link href="/products/korean-sauces/">Browse wholesale Korean sauces</Link>
+          <Link href="/resources/korean-sauce-oem-guide/">Read the sauce OEM buyer guide</Link>
+          <Link href="/halal-korean-sauce-manufacturer/">Check SHC halal scope before printing labels</Link>
+        </nav>
+        <ExportContact product="private-label Korean sauce development" />
       </section>
       <section className="section shell"><div className="section-heading split-heading"><div><p className="eyebrow">Development process</p><h2>Six clear steps from brief to shipment.</h2></div><p>A strong project starts with a specific channel, pack and order plan. That allows the factory to recommend the right technical and commercial route.</p></div><ol className="oem-steps">{steps.map(([number, title, text]) => <li key={number}><span>{number}</span><h3>{title}</h3><p>{text}</p></li>)}</ol></section>
       <section className="section section-tint"><div className="shell capability-grid"><div><p className="eyebrow">What can be customized</p><h2>Commercial flexibility without losing production discipline.</h2></div><div className="capability-cards"><article><h3>Flavor profile</h3><p>Heat, sweetness, salt, texture, color and application can be discussed for suitable volume.</p></article><article><h3>Pack format</h3><p>Retail bottles and tubs, foodservice pouches, bulk cartons and selected custom formats.</p></article><article><h3>Branding</h3><p>Private label, export label, carton mark and customized packaging artwork.</p></article><article><h3>Product mix</h3><p>Coordinate sauces, dry mixes, seasonings and related items for one market launch.</p></article></div></div></section>

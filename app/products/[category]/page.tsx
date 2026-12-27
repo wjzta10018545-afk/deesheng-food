@@ -3,8 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BuyerFaqLink } from "../../components/BuyerFaqLink";
 import { faqTopicForCategory } from "../../data/buyer-faqs";
+import { ExportContact } from "../../components/ExportContact";
 import { JsonLd } from "../../components/JsonLd";
 import { catalogCategories, getCatalogItemId, getCatalogItemImage, getCategory } from "../../data/catalog";
+import { familyQuestions } from "../../data/family-questions";
 import { productFamilyGuides } from "../../data/product-family-guides";
 
 type Props = { params: Promise<{ category: string }> };
@@ -15,9 +17,35 @@ const sourcingGuides: Record<string, {
   steps: { title: string; description: string }[];
   startingPoints: { name: string; slug: string }[];
 }> = {
+  "chili-seasonings": {
+    heading: "Which gochugaru grind fits your recipe?",
+    introduction: "For kimchi, compare visible flakes and seed content. For sauces and seasoning blends, test how evenly the powder disperses. Specify the heat level separately from the grind.",
+    steps: [
+      { title: "Choose a cut", description: "Start with coarse chili flakes for cabbage kimchi or a fine powder for a smooth marinade. Send a reference photo or a target mesh size with your request." },
+      { title: "Compare samples", description: "Use the same amount in each trial batch. Tell us which color, heat level and seed content you want to match in the finished dish." },
+      { title: "Specify the carton", description: "The Grade A coarse and fine powders list 100 g bottles × 110, 200 g bottles × 60 and 1 kg pouches × 10. For other grades and blends, request the matching pack details." },
+    ],
+    startingPoints: [
+      { name: "Coarse Korean chili flakes", slug: "coarse-korean-chili-powder" },
+      { name: "Fine Korean chili powder", slug: "fine-korean-chili-powder" },
+    ],
+  },
+  "frozen-vegetables": {
+    heading: "Compare frozen vegetable cuts, pack sizes and shipping needs",
+    introduction: "Tell us how your kitchen or production line uses the vegetables. For a quote, include the cut, bag size, monthly volume and destination port for each item.",
+    steps: [
+      { title: "Define the cut", description: "Specify the vegetable, preparation method, target dimensions and any size tolerances. For a mix, list the proportions you need." },
+      { title: "Match the pack to each batch", description: "Spinach is listed in 500 g bags × 20. Compare 1 kg bags × 10, 2.5 kg bags × 4 or a 10 kg carton for broccoli." },
+      { title: "Check the cold chain", description: "Request the storage and transport specifications for each item. Confirm the sample route and your receiving facility’s frozen storage before arranging delivery." },
+    ],
+    startingPoints: [
+      { name: "Frozen spinach for bibimbap", slug: "frozen-spinach" },
+      { name: "Frozen broccoli packs", slug: "frozen-broccoli" },
+    ],
+  },
   kimchi: {
     heading: "Compare Korean kimchi and pickled vegetables by product and pack",
-    introduction: "Compare the named product, cut and container first. Pack sizes and carton dimensions are listed separately for each selection; storage, shelf life and shipping conditions must be confirmed for the selected product and order.",
+    introduction: "A 10 kg carton of whole cabbage kimchi and two 5 kg bags have the same total weight. Choose the format that suits your kitchen and check the carton dimensions. For each pack, storage, shelf life and shipping conditions must be confirmed for the selected product and order.",
     steps: [
       { title: "Choose the product and format", description: "Compare whole, cut or diced cabbage kimchi with jarred cabbage, radish, onion and other named vegetables. Different cuts, recipes and pack formats remain separate selections." },
       { title: "Check carton and transport requirements", description: "Use the pack-specific carton dimensions when planning your order. Request the applicable storage temperature, shelf life and transport conditions before arranging samples or shipment." },
@@ -39,10 +67,11 @@ const sourcingGuides: Record<string, {
     steps: [
       { title: "Pick an application", description: "Compare fried-chicken, fire-noodle, bibimbap, tteokbokki, BBQ and soup sauces by menu use and target heat level. Classic, creamy and non-spicy variants have separate specifications." },
       { title: "Match the pack to the channel", description: "Review retail bottles and 1 kg sauce pouches. Gochujang also has 500 g tubs and 14 kg foodservice cartons. Sizes and carton quantities are product-specific." },
-      { title: "Confirm project scope", description: "Ask about samples, flavor adjustment and private label. HALAL documents and coverage must be checked against the selected formula and order." },
+      { title: "Confirm project scope", description: "For halal documentation, send the exact recipe, pack and destination. Ask Kevin Wang to check the current certificate and factory scope for each flavor, including private-label recipes." },
     ],
     startingPoints: [
       { name: "Gochujang packs", slug: "gochujang" },
+      { name: "Extra-hot gochujang", slug: "extra-hot-gochujang" },
       { name: "Korean BBQ sauce", slug: "korean-bbq-sauce" },
       { name: "Classic fire noodle sauce", slug: "classic-buldak-sauce" },
       { name: "Creamy noodle sauce", slug: "creamy-buldak-sauce" },
@@ -163,7 +192,7 @@ export default async function CategoryPage({ params }: Props) {
       },
       {
         "@type": "FAQPage",
-        mainEntity: faqs.map((faq) => ({
+        mainEntity: [...faqs, ...groups.map(group => familyQuestions[group]).filter(Boolean)].map((faq) => ({
           "@type": "Question",
           name: faq.question,
           acceptedAnswer: { "@type": "Answer", text: faq.answer },
@@ -180,8 +209,9 @@ export default async function CategoryPage({ params }: Props) {
           <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/products/">Products</Link><span>/</span><b>{category.shortName}</b></nav>
           <p className="eyebrow">{category.eyebrow}</p>
           <h1>{category.slug === "korean-sauces" ? "Wholesale Korean sauces & private-label supply." : category.name}</h1>
+          <ExportContact product={category.name} />
           <p>{category.description}</p>
-          <div className="button-row"><Link className="button button-primary" href={`/contact/?product=${category.slug}`}>Request a quote</Link><a className="button button-ghost" href="/downloads/Deesheng-Food-Product-Catalogue-2026.pdf" download>Download catalogue</a></div>
+          <div className="button-row"><Link className="button button-primary" href={`/contact/?product=${category.slug}#quote-request`}>Request a quote</Link><a className="button button-ghost" href="/downloads/Deesheng-Food-Product-Catalogue-2026.pdf" download>Download catalogue</a></div>
         </div>
         <div className="category-hero-image"><img src={category.image} alt={category.imageAlt} width="1200" height="537" /></div>
       </section>
@@ -191,7 +221,7 @@ export default async function CategoryPage({ params }: Props) {
       {sourcingGuide && <section className="section shell category-sourcing">
         <div className="section-heading compact-heading"><p className="eyebrow">Buyer selection guide</p><h2>{sourcingGuide.heading}</h2><p>{sourcingGuide.introduction}</p></div>
         <div className="category-sourcing-grid">{sourcingGuide.steps.map((step, index) => <article key={step.title}><span>0{index + 1}</span><h3>{step.title}</h3><p>{step.description}</p></article>)}</div>
-        <p className="category-sourcing-links">Start with: {sourcingGuide.startingPoints.map((item) => <Link key={item.slug} href={`/product/${item.slug}/`}>{item.name} ↗</Link>)}{category.slug === "kimchi" && <Link href="/markets/singapore/">Singapore kimchi buyer guide ↗</Link>}{category.slug === "korean-sauces" && <><Link href="/oem-private-label/">Private-label process and MOQ</Link><Link href="/quality-certifications/">Certification scope and documents</Link></>}</p>
+        <p className="category-sourcing-links">Start with: {sourcingGuide.startingPoints.map((item) => <Link key={item.slug} href={`/product/${item.slug}/`}>{item.name} ↗</Link>)}{category.slug === "kimchi" && <Link href="/markets/singapore/">Singapore kimchi buyer guide ↗</Link>}{category.slug === "chili-seasonings" && <Link href="/resources/korean-chili-powder-sourcing/">Gochugaru sourcing checklist ↗</Link>}{category.slug === "korean-sauces" && <><Link href="/halal-korean-sauce-manufacturer/">Halal scope for gochujang and Korean sauces</Link><Link href="/oem-private-label/">Private-label process and MOQ</Link><Link href="/quality-certifications/">Certification scope and documents</Link></>}</p>
       </section>}
 
       <section className="section shell">
@@ -200,11 +230,15 @@ export default async function CategoryPage({ params }: Props) {
         <div className="group-sections">
           {groups.map((group) => (
             <section className="product-group" id={group.toLowerCase().replace(/[^a-z0-9]+/g, "-")} key={group}>
-              <div className="product-group-title"><p>{group}</p><span>{category.items.filter((item) => item.group === group).length} products</span></div>
+              <div className="product-group-title"><h2>{group}</h2><span>{category.items.filter((item) => item.group === group).length} products</span></div>
               {productFamilyGuides[group] && <div className="product-family-guide">
                 <p className="eyebrow">{productFamilyGuides[group].kind === "supporting" ? "Supporting ingredients" : "Product family"}</p>
                 <p>{productFamilyGuides[group].summary}</p>
                 <p><strong>Before requesting a sample:</strong> {productFamilyGuides[group].selection}</p>
+                {familyQuestions[group] && <details className="family-question">
+                  <summary>{familyQuestions[group].question}</summary>
+                  <p>{familyQuestions[group].answer}</p>
+                </details>}
                 {group === "Fried Chicken Sauces" && <p><Link href="/resources/korean-fried-chicken-sauce-system/">Compare sauce, marinade and coating for your kitchen ↗</Link></p>}
               </div>}
               <div className="product-card-grid">
@@ -227,7 +261,10 @@ export default async function CategoryPage({ params }: Props) {
                         </table></div>
                       </details>}
                       <a className="catalogue-item-link" href={`#${getCatalogItemId(category.slug, item)}`} aria-label={`Link to ${item.name}`}>Link to this selection</a>
-                      {item.detailSlug ? <Link className="card-link" href={`/product/${item.detailSlug}/`}>Product details <span>→</span></Link> : <Link className="card-link" href={`/contact/?product=${encodeURIComponent(item.name)}`}>Ask about this item <span>↗</span></Link>}
+                      {item.detailSlug && <Link className="card-link" href={`/product/${item.detailSlug}/`}>Product details <span>→</span></Link>}
+                      <Link className="variant-quote" prefetch={false} rel="nofollow"
+                        href={`/contact/?product=${encodeURIComponent(getCatalogItemId(category.slug, item))}#quote-request`}
+                        aria-label={`Request a quote for ${item.name}`}>Request a quote ↗</Link>
                     </div>
                   </article>
                 ))}

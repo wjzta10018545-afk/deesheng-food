@@ -6,10 +6,25 @@ import { catalogCategories } from "./data/catalog";
 import { certificationMarks } from "./data/certifications";
 
 const highlights = [
-  ["8 credentials", "Certifications, registrations and audits for global markets"],
+  ["Qingdao", "Manufacturing in Pingdu, Shandong, China"],
   ["250+", "Products and variants across four active ranges"],
   ["4 ranges", "Sauces, kimchi, chili seasonings and frozen vegetables"],
   ["B2B OEM", "Private-label product and packaging support"],
+];
+
+// Registration, audits, local requirements and test methods are text-only buyer checks.
+const certificateLogos = certificationMarks.filter(({ name }) =>
+  ["BRCGS Food Safety", "HACCP", "SHC HALAL", "OU Kosher"].includes(name),
+);
+const buyerChecks = [
+  ["BRCGS Food Safety", "Site certificate", "Check the grade, scope and expiry date."],
+  ["HACCP", "Food safety controls", "Check which production processes are covered."],
+  ["SHC HALAL", "Product certificate", "Match the recipe to the current annex."],
+  ["OU Kosher", "Product review", "Check the exact item and label."],
+  ["FDA", "U.S. facility registration", "Request the facility registration details separately."],
+  ["SMETA", "Social audit", "Ask for the site, audit date and scope."],
+  ["BPJPH", "Indonesia market review", "Ask your importer to check local requirements for the chosen product."],
+  ["ASTA", "Industry reference", "Specify the color test method for chili powder."],
 ];
 
 const categoryHighlights: Record<string, string[]> = {
@@ -137,7 +152,7 @@ export default function Home() {
         email: "info@deesheng.food",
         telephone: "+86-156-2108-9573",
         description:
-          "Export-ready food manufacturer providing Korean sauces, kimchi, chili seasonings, frozen vegetables and OEM or private-label supply solutions for global B2B buyers.",
+          "Deesheng Food manufactures Korean-style sauces, kimchi, chili powder and frozen vegetables in Pingdu, Qingdao, China for wholesale and private-label buyers.",
         address: {
           "@type": "PostalAddress",
           streetAddress: "Shanghetou Village, Baishahe Street Agency",
@@ -150,6 +165,7 @@ export default function Home() {
           "@type": "ContactPoint",
           name: "Kevin Wang",
           contactType: "export sales",
+          url: "https://deesheng.food/contact/",
           telephone: "+86-156-2108-9573",
           email: "info@deesheng.food",
           availableLanguage: ["English", "Chinese"],
@@ -180,12 +196,6 @@ export default function Home() {
           {
             "@type": "Certification",
             name: "HACCP Food Safety Control System",
-            url: "https://deesheng.food/quality-certifications/",
-          },
-          {
-            "@type": "Certification",
-            name: "OU Kosher Certification Support",
-            issuedBy: { "@type": "Organization", name: "Orthodox Union" },
             url: "https://deesheng.food/quality-certifications/",
           },
         ],
@@ -231,13 +241,13 @@ export default function Home() {
       <section className="section shell catalog-section" id="products">
         <div className="section-heading split-heading catalogue-heading">
           <div>
-            <p className="eyebrow">Four active product lines</p>
-            <h2>Four focused ranges. One export-ready factory.</h2>
+            <p className="eyebrow">Korean food manufacturing for global buyers</p>
+            <h2>Compare retail and foodservice packs.</h2>
           </div>
-          <p>
-            Enter a range to see the detailed products, catalogue photography,
-            standard packs and direct inquiry route for each item.
-          </p>
+            <p>
+              Qingdao Deesheng Hengxin Food Co., Ltd. supplies importers, distributors and foodservice buyers.
+              Select a product to check pack options and request a sample or quote.
+            </p>
         </div>
         <div className="primary-category-grid">
           {catalogCategories.map((category, index) => (
@@ -317,13 +327,12 @@ export default function Home() {
             </Link>
 
             <div className="home-evidence-copy">
-              <p className="eyebrow eyebrow-light">Verifiable certification</p>
-              <h2>HALAL Korean sauces with confirmed product scope.</h2>
+              <p className="eyebrow eyebrow-light">SHC HALAL documents</p>
+              <h2>Which Korean sauces does the certificate cover?</h2>
               <p>
-                Qingdao Deesheng Hengxin Food Co., Ltd. manufactures HALAL Korean
-                sauces for export. Current certification supports Korean sauces,
-                pastes, seasonings and related products. Signed documents and the
-                applicable product scope are provided after buyer and project verification.
+                The SHC annex lists specific sauces, including gochujang and soy garlic fried chicken sauce.
+                Send your recipe, brand and destination so we can check the current entry for your item and production site.
+                Ask your importer to confirm local requirements before printing a label.
               </p>
               <div className="home-evidence-tags" aria-label="Selected products available for HALAL scope review">
                 {halalSauceSpotlight.map(([name, href]) => (
@@ -335,7 +344,7 @@ export default function Home() {
             <aside className="home-evidence-facts" aria-label="HALAL certification facts">
               <dl>
                 <div><dt>Issuer</dt><dd>SHC</dd></div>
-                <div><dt>Product scope</dt><dd>Confirmed per selected item</dd></div>
+                <div><dt>Product scope</dt><dd>Check by recipe and site</dd></div>
                 <div><dt>Document access</dt><dd>Qualified B2B buyers</dd></div>
               </dl>
               <Link className="button button-light" href="/contact/?product=halal-documents">
@@ -346,24 +355,28 @@ export default function Home() {
 
           <div className="home-assurance-heading">
             <div>
-              <span>Certifications, registrations & audits</span>
-              <strong>Buyer assurance at a glance</strong>
+              <span>Buyer document checklist</span>
+              <strong>What to verify for your product and market</strong>
             </div>
             <Link className="text-link" href="/quality-certifications/">Quality details <span aria-hidden="true">→</span></Link>
           </div>
-          <div className="home-assurance-grid" aria-label="Deesheng Food certifications, registrations and audits">
-            {certificationMarks.map((mark) => (
-              <article className="home-assurance-card" key={mark.name}>
-                <div>
-                  <img src={mark.image} alt={`${mark.name} mark`} width="400" height="220" loading="lazy" />
-                </div>
-                <strong>{mark.name}</strong>
-                <span>{mark.detail}</span>
-              </article>
-            ))}
+          <div className="home-assurance-grid" aria-label="Certificates, registration, audits and industry references">
+            {buyerChecks.map(([name, category, question]) => {
+              const mark = certificateLogos.find((item) => item.name === name);
+              return (
+                <article className="home-assurance-card" key={name}>
+                  {mark && (
+                    <div><img src={mark.image} alt="" width="400" height="220" loading="lazy" /></div>
+                  )}
+                  <span>{category}</span>
+                  <strong>{name}</strong>
+                  <span>{question}</span>
+                </article>
+              );
+            })}
           </div>
           <p className="home-assurance-note">
-            Certification, registration and audit applicability is confirmed against the exact product, formula and destination market.
+            FDA registration does not mean product approval. ASTA color values describe the spice being tested.
           </p>
         </div>
       </section>
@@ -416,12 +429,12 @@ export default function Home() {
         <div className="cta-panel">
           <div>
             <p className="eyebrow eyebrow-light">Direct export contact</p>
-            <h2>Ask Kevin Wang for products, samples or a quotation.</h2>
+            <h2>Ask Kevin Wang for a sample or quote.</h2>
           </div>
           <div>
             <p>
               Send your product, pack size, destination market and estimated quantity.
-              We will confirm the suitable product and document route.
+              We’ll check the packing options and documents for your order.
             </p>
             <Link className="button button-light" href="/contact/">
               Contact Deesheng Food <span aria-hidden="true">↗</span>

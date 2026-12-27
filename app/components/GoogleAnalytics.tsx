@@ -97,7 +97,9 @@ function classifyLink(anchor: HTMLAnchorElement): { eventName: string; params: A
   if (platform === "tiktok") return { eventName: "tiktok_click", params: { channel: "tiktok" } };
 
   if (url.origin === window.location.origin && /\/(?:deesheng-food\/)?contact\/?$/.test(url.pathname)) {
-    return { eventName: "quote_click", params: { channel: "contact_page" } };
+    return { eventName: "quote_click", params: { channel: "contact_page",
+      selection: url.searchParams.has("pack") ? "pack" : url.searchParams.has("product") ? "product" : "general",
+    } };
   }
   if (anchor.hasAttribute("download") || url.pathname.startsWith("/downloads/")) {
     return { eventName: "catalog_download", params: { asset_type: "product_catalogue" } };

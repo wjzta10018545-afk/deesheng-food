@@ -13,7 +13,7 @@ const catalogModule = { exports: {} };
 vm.runInNewContext(compiled, { module: catalogModule, exports: catalogModule.exports, require: createRequire(catalogFile) }, { filename: "catalog.ts" });
 const { catalogCategories, productDetails, getCatalogItemId } = catalogModule.exports;
 const origin = "https://deesheng.food";
-const date = "2026-11-14";
+const date = "2026-12-28";
 const mainPages = [
   ["Complete product catalogue", "/products/"],
   ...catalogCategories.map((category) => [category.name, `/products/${category.slug}/`]),
@@ -34,7 +34,7 @@ const qualification = [
   "MOQ, samples, quotation, production timing and shipment terms are confirmed for the selected product, formula, pack, quantity and destination. Prices are not published.",
   "Relevant factory credentials include BRCGS Grade A, HACCP, HALAL and OU Kosher. Check current validity, manufacturing site, product and formula coverage, and destination recognition before order approval; a credential list does not certify every catalogue item.",
 ];
-const contact = `Legal company: Qingdao Deesheng Hengxin Food Co., Ltd.\nLocation: Qingdao, Shandong, China\nContact: Kevin Wang, Deesheng Food\nEmail: info@deesheng.food\nWhatsApp / Tel: +86 156 2108 9573`;
+const contact = `Legal company: Qingdao Deesheng Hengxin Food Co., Ltd.\nLocation: Qingdao, Shandong, China\nContact: Kevin Wang, Deesheng Food export sales\nEmail: info@deesheng.food [Email Kevin](mailto:info@deesheng.food)\nWhatsApp / Tel: +86 156 2108 9573 [Chat with Kevin](https://wa.me/8615621089573)\nFor samples, quotations or halal document checks, include your company, destination, product, pack and estimated cartons. [B2B inquiry](https://deesheng.food/contact/)`;
 
 const short = `# Deesheng Food
 

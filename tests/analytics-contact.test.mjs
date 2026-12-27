@@ -24,3 +24,35 @@ for(const popup of [true,false]) test(`WhatsApp opens immediately, independent o
  const work=api.QuoteForm({}).props.onSubmit({preventDefault(){},currentTarget:{}});
  assert.equal(calls[0][0],'open');assert.match(calls[0][1],/^https:\/\/wa.me\//);assert.equal(calls[1][1].keepalive,true);assert.equal(calls.some(x=>x[0]==='assign'),false);reject(Error('offline'));await work;assert.ok(events.some(x=>x[0]==='inquiry_record_failed'));assert.ok(!JSON.stringify(events).includes('QA company'));
 });
+
+test("email prepares only the requested channel, keeping buyer-reported discovery separate from traffic", async () => {
+  const calls = [], events = [];
+  const window = { location: { assign: url => calls.push(url) }, open: () => assert.fail("unexpected WhatsApp open") };
+  const fields = {company: "Test buyer", country: "Singapore", businessType: "Food brand", product: "Gochujang", packing: "500 g tub × 20", quantity: "Test volume", discovery: "Gemini", contact: "qa@example.invalid"};
+  let payload;
+  const component = moduleFor("../app/contact/QuoteForm.tsx", {
+    window, location: {pathname:"/contact/"}, FormData: class { get(k) { return fields[k] || ""; } }, AbortSignal,
+    fetch: async (_, opts) => {
+      payload = JSON.parse(opts.body);
+      return {ok: true, json: async () => ({id:"mock",status:"prepared"})};
+    },
+  }, {
+    "react": {useEffect(){},useRef:()=>({}),useState:v=>[v,()=>{}]},
+    "../components/GoogleAnalytics": {trackAnalyticsEvent:(...args)=>events.push(args)},
+    "../lib/inquiry-validation": inquiryValidation,
+    "../lib/inquiry-source": {getInquirySource:()=>source,inquirySourceLines:()=>["Website source: chatgpt / paid"]},
+    "react/jsx-runtime": {jsx:(type,props)=>({type,props}),jsxs:(type,props)=>({type,props})},
+  });
+  await component.QuoteForm({}).props.onSubmit({preventDefault(){},currentTarget:{},nativeEvent:{submitter:{getAttribute:()=>"email"}}});
+  assert.equal(calls.length, 1);
+  const url = new URL(calls[0]);
+  assert.equal(url.protocol, "mailto:");
+  assert.equal(url.pathname, "info@deesheng.food");
+  assert.match(url.searchParams.get("body"), /500 g tub × 20/);
+  assert.match(url.searchParams.get("body"), /Buyer-reported source: Gemini/);
+  assert.equal(payload.medium, "paid");
+  assert.ok(payload.message.includes(url.searchParams.get("subject").split(" ").pop()));
+  assert.equal(events[1][0], "inquiry_recorded");
+  assert.equal(events[0][1].method, "email_quote_form");
+  assert.doesNotMatch(JSON.stringify(events), /qa@example|Test buyer|Gemini|500 g/);
+});

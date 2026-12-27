@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ExportContact } from "../../components/ExportContact";
 import { JsonLd } from "../../components/JsonLd";
 
 type Props = { params: Promise<{ market: string }> };
@@ -241,10 +242,24 @@ export default async function MarketPage({ params }: Props) {
 
       <section className="section section-tint">
         <div className="shell">
-          <div className="section-heading compact-heading"><p className="eyebrow">High-intent product routes</p><h2>Start with what your customers or kitchens will actually use.</h2><p>These are practical starting points for bulk, wholesale, foodservice and private-label discussions.</p></div>
+          <div className="section-heading compact-heading">
+            <p className="eyebrow">Buying for {market.country}</p>
+            <h2>Compare packs for retail and foodservice.</h2>
+            <p>Choose your product and tell us the estimated cartons per item. For halal requirements, ask us to check the recipe and factory against the current SHC annex.</p>
+          </div>
           <div className="market-route-grid">
             {market.routes.map((route) => <Link href={route.link} key={route.title}><span>B2B supply</span><h3>{route.title}</h3><p>{route.copy}</p><b>Review products →</b></Link>)}
           </div>
+          <nav className="category-sourcing-links" aria-label={`Product and document checks for ${market.country}`}>
+            {market.slug === "singapore" ? (
+              <Link href="/product/gochujang/">Compare gochujang packs</Link>
+            ) : (
+              <Link href="/halal-korean-sauce-manufacturer/">Check SHC halal sauce coverage</Link>
+            )}
+            <Link href="/product/soy-garlic-fried-chicken-sauce/">Soy garlic sauce for restaurants</Link>
+            <Link href="/product/coarse-korean-chili-powder/">Coarse chili powder for kimchi</Link>
+          </nav>
+          <ExportContact product={`wholesale Korean food for ${market.country}`} />
         </div>
       </section>
 

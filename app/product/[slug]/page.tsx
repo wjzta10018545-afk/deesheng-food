@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ExportContact } from "../../components/ExportContact";
 import { JsonLd } from "../../components/JsonLd";
 import { BuyerFaqLink } from "../../components/BuyerFaqLink";
 import { faqTopicForCategory } from "../../data/buyer-faqs";
+import { quoteLink } from "../../lib/quote-selection";
 import { getProduct, productDetails } from "../../data/catalog";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -70,12 +72,12 @@ const productBuyingGuides: Record<string, {
   },
 };
 
-const defaultBuyingGuide = (product: { categorySlug: string; applications: string[]; packing: string[] }) => ({
+const defaultBuyingGuide = (product: { categorySlug: string; applications: string[] }) => ({
   buyerFit: product.categorySlug === "frozen-vegetables"
     ? ["Frozen-food importers", "Foodservice distributors", "Central kitchens", "Food manufacturers"]
     : ["Food importers and distributors", "Foodservice suppliers", "Restaurant operators", "Private-label brands"],
   customization: ["Product specification", "Standard export packing", "OEM or private-label presentation", "Carton and export label"],
-  brief: ["Target market and sales channel", `Primary use: ${product.applications.slice(0, 2).join(" or ")}`, `Preferred pack: ${product.packing[0]}`, "Estimated quantity and destination"],
+  brief: ["Target market and sales channel", `Primary use: ${product.applications.slice(0, 2).join(" or ")}`, "Preferred pack size and units per carton", "Estimated quantity and destination"],
 });
 
 const curatedRelated: Record<string, string[]> = {
@@ -223,8 +225,15 @@ export default async function ProductPage({ params }: Props) {
           <p className="eyebrow">Manufacturer · OEM · wholesale</p>
           <h1>{product.name}</h1>
           <h2>{product.headline}</h2>
+          <ExportContact product={product.name} />
+          {(product.slug === "gochujang" || product.slug === "extra-hot-gochujang") && (
+            <p>
+              The <Link className="text-link" href="/halal-korean-sauce-manufacturer/">SHC halal certificate annex</Link> lists gochujang.
+              Ask Kevin Wang to check your exact recipe, pack, factory and destination before ordering.
+            </p>
+          )}
           <p>{product.buyerAnswer ?? product.summary}</p>
-          <div className="button-row"><Link className="button button-primary" href={`/contact/?product=${product.slug}`}>Request price & samples</Link><Link className="button button-ghost" href={`/products/${product.categorySlug}/`}>View full range</Link></div>
+          <div className="button-row"><Link className="button button-primary" href={`/contact/?product=${product.slug}#quote-request`}>Request price & samples</Link><Link className="button button-ghost" href={`/products/${product.categorySlug}/`}>View full range</Link><a className="button button-ghost" href="#select-pack">Choose a pack ↓</a></div>
         </div>
       </section>
 
@@ -232,7 +241,18 @@ export default async function ProductPage({ params }: Props) {
 
       <section className="section shell product-info-grid">
         <div><p className="eyebrow">Applications</p><h2>Built for commercial use</h2><p>Use the standard formulation as a fast route to market or discuss a project-specific adjustment after your channel and target profile are clear.</p><ul className="application-list">{product.applications.map((item) => <li key={item}><span>✓</span>{item}</li>)}</ul></div>
-        <div className="packing-panel"><p className="eyebrow">Standard export packing</p><h2>Available formats</h2><ul>{product.packing.map((pack) => <li key={pack}><span>{pack}</span><b>Export pack</b></li>)}</ul><p>{product.packingNote ?? "Carton dimensions, net and gross weight are confirmed with the selected pack and final order."}</p></div>
+        <div className="packing-panel" id="select-pack">
+          <p className="eyebrow">Standard export packing</p>
+          <h2>Available formats</h2>
+          <ul>{product.packing.map((pack) => (
+            <li key={pack}>
+              <span>{pack}</span>
+              <Link className="pack-quote" prefetch={false} rel="nofollow" href={quoteLink(product.slug, pack)}
+                aria-label={`Get quote for ${product.name}, ${pack}`}>Get quote ↗</Link>
+            </li>
+          ))}</ul>
+          <p>{product.packingNote ?? "Carton dimensions, net and gross weight are confirmed with the selected pack and final order."}</p>
+        </div>
       </section>
 
       {product.packSpecifications && <section className="section shell pack-spec-section" aria-labelledby="pack-spec-heading">

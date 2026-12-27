@@ -17,19 +17,19 @@ export function resolveInquirySource(href: string, referrer: string, previous?: 
   const url = new URL(href);
   const params = url.searchParams;
   const prior = previous as Partial<InquirySource> | null;
-  // A new tagged visit replaces the prior session source; internal navigation does not.
-  if (!params.get("utm_source") && prior && typeof prior.landingPath === "string" && prior.landingPath.startsWith("/")) {
+  let externalReferrer = "";
+  try {
+    const host = new URL(referrer).hostname;
+    if (host !== url.hostname) externalReferrer = host;
+  } catch { /* An absent or invalid referrer is a direct visit. */ }
+  // A new external entry must not inherit an earlier ad in the same browser tab.
+  if (!externalReferrer && !params.get("utm_source") && prior && typeof prior.landingPath === "string" && prior.landingPath.startsWith("/")) {
     return {
       landingPath: clean(prior.landingPath, 240), source: clean(prior.source, 100) || "unknown",
       medium: clean(prior.medium, 100) || "unknown", campaign: clean(prior.campaign, 120),
       content: clean(prior.content, 100), referrerHost: clean(prior.referrerHost, 160),
     };
   }
-  let externalReferrer = "";
-  try {
-    const host = new URL(referrer).hostname;
-    if (host !== url.hostname) externalReferrer = host;
-  } catch { /* An absent or invalid referrer is a direct visit. */ }
   return {
     landingPath: clean(url.pathname, 240),
     source: clean(params.get("utm_source"), 100) || externalReferrer || "direct",
@@ -45,7 +45,8 @@ let memorySource: InquirySource | undefined;
 export function getInquirySource(): InquirySource {
   let previous: unknown = memorySource;
   try { previous = JSON.parse(sessionStorage.getItem(INQUIRY_SOURCE_KEY) || "null") || previous; } catch { /* Use memory. */ }
-  const source = resolveInquirySource(location.href, document.referrer, previous);
+  // document.referrer stays unchanged on client-side navigation. Only apply it on entry.
+  const source = resolveInquirySource(location.href, memorySource && !new URL(location.href).searchParams.has("utm_source") ? "" : document.referrer, previous);
   memorySource = source;
   try { sessionStorage.setItem(INQUIRY_SOURCE_KEY, JSON.stringify(source)); } catch { /* Inquiry still works without storage. */ }
   return source;
@@ -72,5 +73,6 @@ export function attributedContactUrl(href: string, source: InquirySource, pagePa
     const body = url.searchParams.get("body") || "Hello Kevin,\n\nCompany:\nCountry / market:\nProduct:\nQuantity:";
     url.searchParams.set("body", `${body}\n\n${context}`);
   }
-  return url.href;
+  // Form-style “+” spaces can appear as literal plus signs in mail clients.
+  return url.protocol === "mailto:" ? url.href.replace(/\+/g, "%20") : url.href;
 }

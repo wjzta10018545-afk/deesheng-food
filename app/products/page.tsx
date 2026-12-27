@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "../components/JsonLd";
 import { catalogCategories } from "../data/catalog";
+import { ExportContact } from "../components/ExportContact";
 import { ProductExplorer } from "./ProductExplorer";
 
 export const metadata: Metadata = {
@@ -33,7 +34,8 @@ export default function ProductsPage() {
           <h1>Find the right product for your market.</h1>
         </div>
         <div className="inner-hero-aside">
-          <p>Explore our complete B2B range, compare pack formats and open detailed product pages for priority export items.</p>
+          <p>Compare Korean sauces, kimchi, seasonings and frozen vegetables by flavor, cut and carton. Ask Kevin for the specification and sample terms for the exact pack.</p>
+          <ExportContact product="the Deesheng Food export catalogue" />
           <a className="text-link" href="/downloads/Deesheng-Food-Product-Catalogue-2026.pdf" download>
             Download English catalogue <span aria-hidden="true">↓</span>
           </a>

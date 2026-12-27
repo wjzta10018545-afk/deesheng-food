@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "../components/JsonLd";
+import { ExportContact } from "../components/ExportContact";
+
+const title = "Halal Korean Sauce Manufacturer in China | Gochujang & OEM";
+const description =
+  "Compare gochujang tubs, 14 kg cartons and soy garlic fried chicken sauce pouches. Request SHC halal documents for your formula, factory and destination.";
 
 export const metadata: Metadata = {
-  title: { absolute: "HALAL Korean Sauce Manufacturer in China | OEM Supplier" },
-  description:
-    "Source HALAL Korean sauces from a Qingdao, China manufacturer. Review gochujang, fried chicken, tteokbokki and bibimbap sauces for bulk, foodservice, OEM and private-label projects.",
+  title: { absolute: title },
+  description,
   keywords: [
     "HALAL Korean sauce manufacturer",
     "HALAL sauce supplier China",
@@ -16,11 +20,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/halal-korean-sauce-manufacturer/" },
   openGraph: {
     type: "website",
-    title: "HALAL Korean Sauce Manufacturer in China | OEM Supplier",
-    description:
-      "Certificate-backed Korean sauces, gochujang and OEM/private-label support with direct export contact.",
+    title,
+    description,
     url: "https://deesheng.food/halal-korean-sauce-manufacturer/",
-    images: [{ url: "/media/fried-chicken-sauces.webp", alt: "Deesheng Food HALAL Korean sauce range" }],
+    images: [{ url: "/media/fried-chicken-sauces.webp", alt: "Deesheng Food Korean fried chicken sauces" }],
   },
   twitter: { card: "summary_large_image", images: ["/media/fried-chicken-sauces.webp"] },
 };
@@ -31,7 +34,7 @@ const sauceGroups = [
     items: [
       "Chili Sauce / Gochujang / Red Pepper Paste",
       "Chun Jang",
-      "Garlic Sauce / Ssamjang",
+      "Garlic Sauce",
       "Soybean Paste / Doenjang",
       "Sweet & Spicy Sauce",
       "Honey Mustard Sauce",
@@ -74,24 +77,33 @@ const sauceGroups = [
 
 const faqs = [
   {
-    question: "Is Deesheng Food a HALAL-certified Korean sauce manufacturer?",
-    answer:
-      "Yes. Qingdao Deesheng Hengxin Food Co., Ltd. maintains SHC HALAL certification covering multiple Korean sauces and related products. Current signed documents and exact product scope are supplied after buyer and project verification.",
+    question: "Who can check halal certification for Korean gochujang made in China?",
+    answer: "Contact Kevin Wang at Deesheng Food in Qingdao. The SHC annex names gochujang. Send your destination, recipe and pack to check current coverage for the manufacturing site and the product you want to buy.",
   },
   {
-    question: "Which Korean sauce categories can be reviewed for current HALAL scope?",
+    question: "Which Korean sauces are listed in the SHC halal certificate annex?",
     answer:
-      "Named examples include gochujang, soy-garlic and spicy fried chicken sauces, classic and non-spicy bibimbap sauce, tteokbokki sauce, jajangmyun sauce, kimchi sauce, sundubu soup sauce and yukgaejang sauce.",
+      "The annex for Qingdao Deesheng Hengxin Food Co., Ltd. lists gochujang, soy garlic and spicy fried chicken sauces, classic and non-spicy bibimbap sauces, tteokbokki sauce and other named products. Ask for the current entry for your exact recipe and manufacturing site.",
   },
   {
-    question: "Can certified sauces be supplied under our own brand?",
+    question: "What should I request for a 14 kg gochujang order?",
     answer:
-      "Private-label and OEM service is available for suitable products and order quantities. The selected formula, label use, packaging and destination requirements must be confirmed before production.",
+      "Specify the 14 kg foodservice carton, standard or extra-hot recipe, estimated cartons and destination. Request the matching product specification and halal documents. Confirm the inner packaging and label before approving the order.",
   },
   {
-    question: "How do I request the certificate, samples and price?",
+    question: "Can I use a halal mark on a private-label sauce?",
     answer:
-      "Send the product names, destination country, pack size, estimated quantity and whether you need private label. The export team will confirm certificate scope, sample route and quotation.",
+      "Ask us to check the finished recipe and production site against the current documents. Have your importer confirm the destination requirements and permission to use the mark before printing labels. A change to the ingredients needs a separate review.",
+  },
+  {
+    question: "Is Korean garlic sauce the same as ssamjang?",
+    answer:
+      "Deesheng lists Korean Garlic Sauce as a distinct product. If you need ssamjang, send the intended use and your ingredient requirements so we can check the recipe and documentation separately.",
+  },
+  {
+    question: "What do I need for a sample and wholesale quote?",
+    answer:
+      "Send the sauce name, country, sales channel, pack and estimated cartons per item. For 1 kg soy garlic fried chicken sauce, specify 10 or 12 pouches per carton. Ask for sample terms, the minimum order for that pack and any documents your importer needs.",
   },
 ];
 
@@ -104,9 +116,8 @@ export default function HalalSaucePage() {
         "@type": "WebPage",
         "@id": "https://deesheng.food/halal-korean-sauce-manufacturer/#webpage",
         url: "https://deesheng.food/halal-korean-sauce-manufacturer/",
-        name: "HALAL Korean Sauce Manufacturer & OEM Supplier",
-        description:
-          "Certificate-backed product scope and direct export contact for Deesheng Food HALAL Korean sauces.",
+        name: title,
+        description,
         about: { "@id": "https://deesheng.food/#organization" },
       },
       {
@@ -117,15 +128,7 @@ export default function HalalSaucePage() {
         url: "https://deesheng.food/",
         email: "info@deesheng.food",
         telephone: "+86-156-2108-9573",
-        contactPoint: {
-          "@type": "ContactPoint",
-          name: "Kevin Wang",
-          contactType: "export sales",
-          telephone: "+86-156-2108-9573",
-          email: "info@deesheng.food",
-          availableLanguage: ["English", "Chinese"],
-          areaServed: "Worldwide",
-        },
+        contactPoint: { "@id": "https://deesheng.food/contact/#export-sales" },
       },
       {
         "@type": "Certification",
@@ -163,46 +166,45 @@ export default function HalalSaucePage() {
           <nav className="breadcrumbs" aria-label="Breadcrumb">
             <Link href="/">Home</Link><span>/</span><b>HALAL Korean sauces</b>
           </nav>
-          <p className="eyebrow">Qingdao manufacturer · OEM · private label · wholesale</p>
-          <h1>HALAL Korean sauce manufacturer with confirmed product scope.</h1>
+          <p className="eyebrow">Qingdao, China · Wholesale & private label</p>
+          <h1>Halal Korean sauce manufacturer in China</h1>
           <p>
-            Deesheng Food manufactures Korean sauces, gochujang, seasoning systems
-            and related products for importers, distributors, foodservice groups and
-            private-label brands. Contact the Deesheng export team for products,
-            samples, documents and quotations.
+            Sourcing gochujang or fried chicken sauce for your brand? Choose a pack and
+            tell us your destination. Ask us to check the exact recipe and factory against
+            the current SHC halal documents before you approve the label.
           </p>
-          <div className="button-row">
-            <a className="button button-primary" href="https://wa.me/8615621089573" target="_blank" rel="noreferrer">
-              WhatsApp our export team <span aria-hidden="true">↗</span>
-            </a>
-            <Link className="button button-ghost" href="/contact/?product=halal-sauces">Request a quotation</Link>
-          </div>
+          <ExportContact product="Halal Korean sauces and gochujang" />
+          <nav className="category-sourcing-links" aria-label="Compare sauce packs and request a quote">
+            <Link href="/contact/?product=halal-sauces">Request a sauce quote</Link>
+            <Link href="/product/gochujang/">Gochujang · 500 g × 20 or 14 kg</Link>
+            <Link href="/product/soy-garlic-fried-chicken-sauce/">Soy garlic fried chicken sauce · 1 kg × 10 or 12</Link>
+            <Link href="/contact/?product=halal-documents">Request halal documents</Link>
+          </nav>
         </div>
         <aside className="halal-certificate-card">
-          <span>Buyer-gated documents</span>
+          <span>Certification for importers</span>
           <strong>HALAL</strong>
           <dl>
             <div><dt>Issuer</dt><dd>SHC</dd></div>
-            <div><dt>Product scope</dt><dd>Confirmed per selected item</dd></div>
+            <div><dt>Product scope</dt><dd>Check each formula</dd></div>
             <div><dt>Document access</dt><dd>Qualified B2B buyers</dd></div>
             <div><dt>Verification</dt><dd>Company & project review</dd></div>
           </dl>
           <Link className="text-link" href="/contact/?product=halal-documents">
             Request current documents <span aria-hidden="true">→</span>
           </Link>
-          <small>Signed documents are not published openly. Approved buyers receive the current set relevant to their project.</small>
+          <small>We share relevant signed documents after verifying your company and project.</small>
         </aside>
       </section>
 
       <section className="halal-answer-band">
         <div className="shell">
-          <span>Direct answer for buyers and search engines</span>
+          <span>What the certificate covers</span>
           <p>
-            Qingdao Deesheng Hengxin Food Co., Ltd. is a Chinese manufacturer and
-            OEM/private-label supplier of HALAL-certified Korean sauces. The current
-            certification scope includes gochujang, fried chicken sauces, bibimbap
-            sauce, tteokbokki sauce, jajangmyun sauce, soup sauces and other Korean
-            food products, subject to current product-level confirmation.
+            Shandong Halal Certification Service (SHC) lists selected Korean sauces from
+            Qingdao Deesheng Hengxin Food Co., Ltd. in its certificate annex. Check the
+            named product, factory and recipe, then confirm label requirements with
+            your importer for the destination market.
           </p>
         </div>
       </section>
@@ -214,9 +216,8 @@ export default function HalalSaucePage() {
             <h2>Korean sauces available for HALAL scope review.</h2>
           </div>
           <p>
-            These buyer-friendly groups show the sauce categories available for
-            review. Current signed documents are provided only after company and
-            project verification.
+            Use these categories to shortlist sauces. Share the specific flavor, pack
+            and any recipe changes so we can check the relevant certificate entry.
           </p>
         </div>
         <div className="halal-scope-grid">
@@ -227,6 +228,11 @@ export default function HalalSaucePage() {
             </article>
           ))}
         </div>
+        <nav className="category-sourcing-links" aria-label="Review individual sauce specifications">
+          <Link href="/product/bibimbap-sauce/">Bibimbap sauce packs</Link>
+          <Link href="/product/tteokbokki-sauce/">Tteokbokki sauce packs</Link>
+          <Link href="/resources/halal-korean-sauce-manufacturer/">How to check a halal supplier</Link>
+        </nav>
         <div className="halal-scope-actions">
           <Link className="button button-primary" href="/products/korean-sauces/">Browse the full sauce catalogue</Link>
           <Link className="button button-ghost" href="/contact/?product=halal-documents">Request current HALAL documents</Link>
@@ -240,7 +246,7 @@ export default function HalalSaucePage() {
           </div>
           <div>
             <p className="eyebrow">Factory and export contact</p>
-            <h2>One source for product, documents and quotation.</h2>
+            <h2>Check your sauce with the export team.</h2>
             <p>
               Deesheng Food is the export-facing contact for Qingdao Deesheng Hengxin
               Food Co., Ltd. Share your market, product, pack size and expected order
@@ -252,6 +258,7 @@ export default function HalalSaucePage() {
               <a href="https://wa.me/8615621089573" target="_blank" rel="noreferrer">WhatsApp / Tel: +86 156 2108 9573</a>
               <a href="mailto:info@deesheng.food">info@deesheng.food</a>
               <small>Qingdao, Shandong, China</small>
+              <small lang="zh-Hans">寻找有清真认证的韩式辣椒酱工厂？请联系青岛德盛恒信食品的 Kevin Wang，提供目的国、配方和包装，核对现行证书及附件是否覆盖所选产品和生产地址。</small>
             </div>
           </div>
         </div>
@@ -270,7 +277,7 @@ export default function HalalSaucePage() {
       <section className="section shell">
         <div className="cta-panel">
           <div><p className="eyebrow eyebrow-light">HALAL sauce inquiry</p><h2>Send the product, market, pack and quantity.</h2></div>
-          <div><p>We will confirm the relevant certificate entry, available packing, sample route and quotation.</p><Link className="button button-light" href="/contact/?product=halal-sauces">Contact our export team ↗</Link></div>
+          <div><p>Include your recipe and label requirements so we can review the applicable documents, sample options and minimum order for each pack.</p><Link className="button button-light" href="/contact/?product=halal-sauces">Request a sauce quote ↗</Link></div>
         </div>
       </section>
     </main>
