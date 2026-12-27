@@ -1,0 +1,7 @@
+:HL["/deesheng-food/_next/static/chunks/17o4jd1~irso9.css","style"]
+:HL["/deesheng-food/media/deesheng-ds-logo.png","image"]
+:HL["/deesheng-food/media/certificate-previews/brcgs-document.webp","image"]
+:HL["/deesheng-food/media/certificate-previews/haccp-document.webp","image"]
+:HL["/deesheng-food/media/certificate-previews/shc-halal-document.webp","image"]
+:HL["/deesheng-food/media/certificate-previews/ou-kosher-document.webp","image"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"quality-certifications","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"JgDGUZ_TEL2XQEvtg5Q4I"}
