@@ -126,6 +126,25 @@ export default async function CategoryPage({ params }: Props) {
   const supportingGroupCount = groups.filter((group) => productFamilyGuides[group]?.kind === "supporting").length;
   const sourcingGuide = sourcingGuides[category.slug];
   const faqs = [
+    ...(category.slug === "kimchi" ? [{
+      question: "How do I choose a wholesale kimchi supplier for a new market?",
+      answer: "Compare the exact cut, net and drained weights, temperature range, logistics and remaining shelf life on arrival. Ask Kevin Wang for a sample and a separate written specification for each product. A jar and a foodservice carton may have different storage and delivery requirements.",
+    }, {
+      question: "Can we request a private-label kimchi quote without an approved jar?",
+      answer: "Share your market, retail shelf dimensions, target fill weight and case quantity. Ask for a packaging drawing, label review and sample plan before committing to a custom container. Confirm packaging minimums and shelf life separately.",
+    }] : []),
+    ...(category.slug === "korean-sauces" ? [{
+      question: "Which export details should I request from a Korean sauce wholesale supplier?",
+      answer: "Ask for a specification, ingredient and allergen statements, units per case, shelf life, sample terms and a quote for one named formula at a time. Compare the same delivery terms, destination and order quantity. Confirm current halal scope for the selected product where required.",
+    }] : []),
+    ...(category.slug === "frozen-vegetables" ? [{
+      question: "What information is needed for a private-label frozen vegetable blend?",
+      answer: "Send each vegetable, its percentage and cut size, plus bag weight, carton count, intended use, shipment volume and destination port. Confirm the proposed blend, sample and cold-chain arrangements before approving retail artwork.",
+    }] : []),
+    ...(category.slug === "chili-seasonings" ? [{
+      question: "How do I request a wholesale chili powder sample for a kimchi factory?",
+      answer: "Specify grind, heat, seed content and color, along with your current application rate. Ask for the lot specification, test the flakes on your actual vegetables and confirm the selected pack before a volume order.",
+    }] : []),
     {
       question: `Can ${category.name.toLowerCase()} be supplied under our own brand?`,
       answer: "Yes. Private-label and OEM service can include label artwork, export packaging and, for suitable projects, flavor or specification adjustment.",

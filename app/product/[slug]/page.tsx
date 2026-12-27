@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import selectionNotes from "../../data/selection-notes.json";
 import { ExportContact } from "../../components/ExportContact";
 import { JsonLd } from "../../components/JsonLd";
 import { BuyerFaqLink } from "../../components/BuyerFaqLink";
@@ -129,6 +130,7 @@ export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) notFound();
+  const comparison = (selectionNotes as Record<string, string[]>)[product.slug];
   const relatedSlugs = product.relatedProductSlugs ?? curatedRelated[slug];
   const related = (relatedSlugs
     ? relatedSlugs.flatMap((relatedSlug) => {
@@ -240,7 +242,7 @@ export default async function ProductPage({ params }: Props) {
       <section className="spec-band"><div className="shell spec-grid"><div><span>Shelf life</span><strong>{product.shelfLife}</strong></div><div><span>Storage</span><strong>{product.storage}</strong></div><div><span>OEM MOQ</span><strong>Confirm by SKU &amp; pack</strong></div><div><span>Buyer type</span><strong>B2B export</strong></div></div></section>
 
       <section className="section shell product-info-grid">
-        <div><p className="eyebrow">Applications</p><h2>Built for commercial use</h2><p>Use the standard formulation as a fast route to market or discuss a project-specific adjustment after your channel and target profile are clear.</p><ul className="application-list">{product.applications.map((item) => <li key={item}><span>✓</span>{item}</li>)}</ul></div>
+        <div><p className="eyebrow">Applications</p><h2>{comparison?.[0] || "How will you use this product?"}</h2><p>{comparison?.[1] || product.summary}</p><ul className="application-list">{product.applications.map((item) => <li key={item}><span>✓</span>{item}</li>)}</ul></div>
         <div className="packing-panel" id="select-pack">
           <p className="eyebrow">Standard export packing</p>
           <h2>Available formats</h2>

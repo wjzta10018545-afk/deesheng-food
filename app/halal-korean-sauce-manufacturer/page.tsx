@@ -101,6 +101,18 @@ const faqs = [
       "Deesheng lists Korean Garlic Sauce as a distinct product. If you need ssamjang, send the intended use and your ingredient requirements so we can check the recipe and documentation separately.",
   },
   {
+    question: "Does the soy garlic fried chicken sauce entry cover plain soy sauce or Korean garlic sauce?",
+    answer: "No. The SHC annex lists Fried Chicken Sauce - Soy Garlic and Garlic Sauce separately. If you need plain soy sauce, send your specification so we can check availability and halal documentation for that product before you place an order.",
+  },
+  {
+    question: "Can I use honey mustard sauce documents for a soy mustard sauce inquiry?",
+    answer: "No. The annex names Honey Mustard Sauce. For soy mustard, send a reference label or ingredient list and the intended use. Ask us to confirm whether a matching recipe is available and which documents apply before selecting a sample.",
+  },
+  {
+    question: "How do I check halal coverage for each SKU before samples ship?",
+    answer: "List each flavor, recipe and pack separately. Ask Kevin Wang to match each sample to a product specification, manufacturing site and current certificate annex entry. Have your importer check recognition of the certifying body in your market. Confirm sample availability, charges and freight to your delivery address before dispatch.",
+  },
+  {
     question: "What do I need for a sample and wholesale quote?",
     answer:
       "Send the sauce name, country, sales channel, pack and estimated cartons per item. For 1 kg soy garlic fried chicken sauce, specify 10 or 12 pouches per carton. Ask for sample terms, the minimum order for that pack and any documents your importer needs.",

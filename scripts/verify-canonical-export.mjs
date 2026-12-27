@@ -70,9 +70,14 @@ for (const [path, html] of pages) {
   }
 }
 assert.ok(pages.get("/contact/").includes('id="quote-request"'));
+const notes = JSON.parse(await readFile(resolve("app/data/selection-notes.json"), "utf8"));
+assert.deepEqual(Object.keys(notes).sort(), catalogue.detailed_products.map(product => product.slug).sort());
 let packs = 0;
 for (const product of catalogue.detailed_products) {
-  const links = inquiryLinks(pages.get(new URL(product.url).pathname), "pack-quote");
+  const content = pages.get(new URL(product.url).pathname);
+  const visible = text(content.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, ""));
+  for (const line of notes[product.slug]) assert.ok(visible.includes(line), product.slug + ": missing buyer comparison");
+  const links = inquiryLinks(content, "pack-quote");
   assert.deepEqual(links.map(link => link.searchParams.get("pack")), product.packing, product.slug + ": preserve each pack");
   for (const link of links) {
     assert.equal(link.searchParams.get("product"), product.slug);

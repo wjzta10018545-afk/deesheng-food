@@ -40,6 +40,14 @@ const steps = [
 ];
 
 const faq = [
+  {
+    question: "Can Deesheng export white label Korean sauces under our brand?",
+    answer: "Deesheng manufactures Korean-style sauces in Qingdao, China. For a white label order, choose an existing recipe and pack, then send the destination, label language and expected cartons per flavor. Ask for a quote that separates sauce, packaging and artwork costs. If you need a recipe change, request a separate sample and production estimate.",
+  },
+  {
+    question: "Can a restaurant chain order sauces in custom packaging?",
+    answer: "Start with how each outlet serves the sauce. For soy garlic fried chicken sauce, compare 40 g portion packs for takeaway with 1 kg pouches for the kitchen. For a custom pack, send the fill weight, servings per day, outlet count and artwork requirements. Confirm feasibility, the minimum run per flavor and any printing costs before approving the pack.",
+  },
   { question: "What is the standard OEM minimum order quantity?", answer: "Some standard-pack sauce OEM projects use 200 cartons per item as a quotation starting point. The applicable MOQ depends on the product, formula and pack; kimchi, bulk packs and frozen products have separate conditions. Confirm the SKU scope in your quotation. Trials are assessed separately." },
   { question: "Is private label priced differently from the factory brand?", answer: "The product price is normally assessed on the same commercial basis. Final cost depends on formula, pack, label, packaging materials, quantity and any new tooling or design requirements." },
   { question: "Can Deesheng help create a formula from a reference product?", answer: "Yes. A reference brand, target ingredient direction or detailed flavor brief can be used to start development. The more precise the benchmark, the faster sample rounds can be evaluated." },

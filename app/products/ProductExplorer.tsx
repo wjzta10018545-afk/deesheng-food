@@ -3,23 +3,16 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { allCatalogItems, catalogCategories, getCatalogItemId } from "../data/catalog";
+import { searchCatalog } from "../lib/catalog-search";
 
 export function ProductExplorer() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
 
-  const results = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
-    return allCatalogItems.filter((item) => {
-      const inCategory = category === "all" || item.categorySlug === category;
-      const inSearch =
-        !normalized ||
-        `${item.name} ${item.nameKo || ""} ${item.group} ${item.categoryName} ${item.packing}`
-          .toLowerCase()
-          .includes(normalized);
-      return inCategory && inSearch;
-    });
-  }, [query, category]);
+  const results = useMemo(
+    () => searchCatalog(allCatalogItems, query, category),
+    [query, category],
+  );
 
   return (
     <section className="product-explorer" aria-label="Product catalog search">
@@ -30,7 +23,7 @@ export function ProductExplorer() {
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Try gochujang, fried chicken, kimchi…"
+            placeholder="Try gochujang 14kg, gochugaru, scallion kimchi…"
           />
         </label>
         <label className="select-field">
@@ -69,7 +62,13 @@ export function ProductExplorer() {
           </table>
         </div>
       ) : (
-        <div className="empty-state"><h2>No exact match yet.</h2><p>Try a broader term or send us the product you want to source.</p><Link className="button button-primary" href="/contact/">Ask our export team</Link></div>
+        /\bhalal\b/i.test(query) ? (
+          <div className="empty-state">
+            <h2>Check halal coverage for your product.</h2>
+            <p>Share the product, formula and destination so our export team can check the current certificate scope.</p>
+            <Link className="button button-primary" href="/contact/?product=halal-documents#quote-request">Request a document check</Link>
+          </div>
+        ) : <div className="empty-state"><h2>No exact match yet.</h2><p>Try a broader term or send us the product you want to source.</p><Link className="button button-primary" href="/contact/">Ask our export team</Link></div>
       )}
     </section>
   );
